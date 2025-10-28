@@ -1,5 +1,7 @@
-export const environment = {
-  profile: 'dev',
+import { I_Environment } from './environment';
+
+export const environment: I_Environment = {
+  profile: 'local',
   apiUrl: 'http://localhost:8080',
   isDocker: false,
 };

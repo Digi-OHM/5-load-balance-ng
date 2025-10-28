@@ -10,5 +10,4 @@ import { profile_env } from '../../environments/environment';
 })
 export class App {
   protected readonly title = signal('load-balance-ng');
-  profileName: string | undefined = profile_env;
 }
