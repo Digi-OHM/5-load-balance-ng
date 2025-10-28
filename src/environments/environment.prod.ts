@@ -1,4 +1,4 @@
-import { I_Environment } from './environment';
+import { I_Environment } from './i-environment';
 
 export const environment: I_Environment = {
   profile: 'prod',

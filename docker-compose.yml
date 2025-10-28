@@ -1,0 +1,12 @@
+services:
+  angular-ssr:
+    build:
+      context: .
+      target: prod
+      args:
+        ENV_PROFILE: ${ENV_PROFILE}
+    ports:
+      - '4000:4000'
+    environment:
+      - ENV_PROFILE
+    restart: unless-stopped

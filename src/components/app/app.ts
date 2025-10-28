@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { profile_env } from '../../environments/environment';
+import { environment } from '../../environments/environment';
 
 @Component({
   selector: 'app-root',
@@ -10,4 +10,5 @@ import { profile_env } from '../../environments/environment';
 })
 export class App {
   protected readonly title = signal('load-balance-ng');
+  profileName: string | undefined = environment.profile;
 }

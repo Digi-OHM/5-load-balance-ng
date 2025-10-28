@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:load-balance-ng": "node dist/load-balance-ng/server/server.mjs"
+    "build:prod": "ng build --configuration=prod && ng run load-balance-ng:build:prod",
+    "build:local": "ng build --configuration=local && ng run load-balance-ng:build:local"
   },
   "prettier": {
     "printWidth": 100,
@@ -31,7 +32,6 @@
     "@angular/platform-server": "^20.3.0",
     "@angular/router": "^20.3.0",
     "@angular/ssr": "^20.3.7",
-    "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
