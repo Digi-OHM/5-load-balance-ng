@@ -1,5 +1,5 @@
 services:
-  angular-ssr:
+  angular-20:
     build:
       context: .
       target: prod

@@ -6,6 +6,18 @@
       "type": "npm",
       "script": "start",
       "isBackground": true,
+      // new open ctrl + shift + b to "ng server" by git bash
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "shell": {
+          "executable": "C:\\Program Files\\Git\\bin\\bash.exe",
+          "args": ["-c"]
+        }
+      },
+      //  ---- end script to open by git bash ----
       "problemMatcher": {
         "owner": "typescript",
         "pattern": "$tsc",
