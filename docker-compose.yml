@@ -1,12 +1,34 @@
 services:
-  angular-20:
+  load-balance-ng-1:
+    container_name: load-balance-ng-1
+    image: load-balance-ng:${TAG}
     build:
       context: .
+      dockerfile: Dockerfile
       target: prod
       args:
         ENV_PROFILE: ${ENV_PROFILE}
-    ports:
-      - '4000:4000'
     environment:
       - ENV_PROFILE
-    restart: unless-stopped
+      - TAG
+    ports:
+      - '4001:4000'
+    restart: always
+    networks:
+      - app-net
+
+  load-balance-ng-2:
+    container_name: load-balance-ng-2
+    image: load-balance-ng:${TAG}
+    environment:
+      - ENV_PROFILE
+      - TAG
+    ports:
+      - '4002:4000'
+    restart: always
+    networks:
+      - app-net
+
+networks:
+  app-net:
+    driver: bridge
