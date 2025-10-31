@@ -22,10 +22,10 @@ export class HomePage {
   onFormLogin(): void {
     const username = 'dev';
     const password = '1234';
+    this.authService.clearTokens();
     this.authService.login(username, password).subscribe({
       next: (res) => {
         console.log('Logged in, token:', res);
-        this.authService.clearTokens();
         this.authService.setTokens(res.accessToken, res.refreshToken);
       },
       error: (err) => {
