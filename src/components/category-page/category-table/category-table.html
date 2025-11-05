@@ -1,0 +1,33 @@
+<div class="table-responsive rounded-3 border my-3">
+  <table class="table table-striped mb-0">
+    <thead>
+      <tr>
+        <th style="width: 5%" class="text-center">ID</th>
+        <th style="width: 10%" class="text-center">Category Code</th>
+        <th style="width: 25%" class="text-center">Name</th>
+        <th style="width: 15%" class="text-center">Create by</th>
+        <th style="width: 15%" class="text-center">Create at</th>
+        <th style="width: 15%" class="text-center">Update at</th>
+        <th style="width: 15%" class="text-center">Manage</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of tableCategory; let i = index">
+        <td class="text-center">{{ (pageCurrent - 1) * pageSize + i + 1 }}</td>
+        <td class="text-center">{{ item.categoryCode }}</td>
+        <td class="ps-5">{{ item.categoryName }}</td>
+        <td class="text-center">{{ item.createBy }}</td>
+        <td class="text-center">{{ item.createAt }}</td>
+        <td class="text-center">{{ item.updateAt || '-' }}</td>
+        <td class="text-center">
+          <button class="btn btn-danger" (click)="onDelete(item.categoryCode)">
+            <fa-icon [icon]="faTrash"></fa-icon>
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="!tableCategory.length">
+        <td colspan="7" class="text-center">No categories found</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

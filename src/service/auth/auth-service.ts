@@ -16,6 +16,8 @@ export class AuthService {
   accessToken = signal<string | null>(null);
   refreshToken = signal<string | null>(null);
 
+  isLogin = computed(() => !!this.refreshToken());
+
   constructor(private http: HttpClient) {
     if (typeof window !== 'undefined' && window.localStorage) {
       const savedRefresh = localStorage.getItem('refresh_token');

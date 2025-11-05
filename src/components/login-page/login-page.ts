@@ -27,7 +27,6 @@ export class LoginPage {
       this.authService.clearTokens();
       this.authService.login(username, password).subscribe({
         next: (res) => {
-          console.log('Logged in, token:', res);
           this.router.navigateByUrl('');
           this.authService.setTokens(res.accessToken, res.refreshToken);
         },
@@ -38,6 +37,14 @@ export class LoginPage {
     } else {
       console.warn('Form is invalid');
     }
+  }
+
+  onLogout() {
+    this.authService.clearTokens();
+  }
+
+  goHome(): void {
+    this.router.navigateByUrl('/');
   }
 
   // end

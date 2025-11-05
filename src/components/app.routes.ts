@@ -4,6 +4,8 @@ import { AuthLayout } from './app/layouts/auth-layout/auth-layout';
 import { LoginPage } from './login-page/login-page';
 import { HomePage } from './home-page/home-page';
 import { isLoginGuard } from '../guard/is-login-guard';
+import { DeveloperPage } from './developer-page/developer-page';
+import { CategoryPage } from './category-page/category-page';
 
 export const routes: Routes = [
   {
@@ -12,8 +14,16 @@ export const routes: Routes = [
     canActivateChild: [isLoginGuard],
     children: [
       {
-        path: '',
+        path: 'home',
         component: HomePage,
+      },
+      {
+        path: 'developer',
+        component: DeveloperPage,
+      },
+      {
+        path: '',
+        component: CategoryPage,
       },
     ],
   },

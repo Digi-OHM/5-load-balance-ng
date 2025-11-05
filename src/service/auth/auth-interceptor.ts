@@ -1,4 +1,5 @@
-import { inject } from '@angular/core';
+import { inject, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import {
   HttpInterceptorFn,
   HttpRequest,
@@ -12,8 +13,15 @@ import { catchError, switchMap, throwError } from 'rxjs';
 export const authInterceptor: HttpInterceptorFn = (req: HttpRequest<any>, next: HttpHandlerFn) => {
   const authService = inject(AuthService);
   const router = inject(Router);
+  const platformId = inject(PLATFORM_ID);
+  const isBrowser = isPlatformBrowser(platformId);
 
-  const accessToken = authService.accessToken;
+  // SSR ไม่มี localStorage -> ข้ามการใส่ token ไปเลย
+  if (!isBrowser) {
+    return next(req);
+  }
+
+  const accessToken = authService.accessToken();
   const refreshToken = authService.refreshToken();
   const isRefreshCall = req.url.includes('/api/auth/refresh');
 
@@ -29,7 +37,6 @@ export const authInterceptor: HttpInterceptorFn = (req: HttpRequest<any>, next: 
         if (refreshToken) {
           return authService.refreshAccessToken(refreshToken).pipe(
             switchMap((newTokens) => {
-              console.log('can router path url here: xxx');
               authService.setTokens(newTokens.accessToken, newTokens.refreshToken);
               const retryReq = req.clone({
                 setHeaders: { Authorization: `Bearer ${newTokens.accessToken}` },
@@ -38,13 +45,13 @@ export const authInterceptor: HttpInterceptorFn = (req: HttpRequest<any>, next: 
             }),
             catchError((refreshErr) => {
               authService.clearTokens();
-              router.navigate(['/login']);
+              if (isBrowser) router.navigate(['/login']);
               return throwError(() => refreshErr);
             })
           );
         } else {
           authService.clearTokens();
-          router.navigate(['/login']);
+          if (isBrowser) router.navigate(['/login']);
         }
       }
 
