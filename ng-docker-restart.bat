@@ -59,6 +59,7 @@ set HOST_PORT1=4001
 set HOST_PORT2=4002
 echo http://%HOST_IP%:%HOST_PORT1%
 echo http://%HOST_IP%:%HOST_PORT2%
+echo http://load-balance-dev.local:8080
 echo ================================
 
 echo Docker Compose restart and test URL generation completed!
