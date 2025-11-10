@@ -6,6 +6,7 @@ import { HomePage } from './home-page/home-page';
 import { isLoginGuard } from '../guard/is-login-guard';
 import { DeveloperPage } from './developer-page/developer-page';
 import { CategoryPage } from './category-page/category-page';
+import { FilePage } from './file-page/file-page';
 
 export const routes: Routes = [
   {
@@ -16,6 +17,10 @@ export const routes: Routes = [
       {
         path: 'home',
         component: HomePage,
+      },
+      {
+        path: 'file',
+        component: FilePage,
       },
       {
         path: 'developer',

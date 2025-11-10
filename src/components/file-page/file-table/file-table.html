@@ -1,0 +1,38 @@
+<div class="table-responsive rounded-3 border my-3">
+  <table class="table table-striped mb-0">
+    <thead>
+      <tr>
+        <th style="width: 5%" class="{{ col_center }}">ID</th>
+        <th style="width: 10%" class="{{ col_center }}">File Code</th>
+        <th style="width: 25%" class="{{ col_center }}">File Name</th>
+        <th style="width: 10%" class="{{ col_center }}">File Type</th>
+        <th style="width: 10%" class="{{ col_center }}">File Size</th>
+        <th style="width: 10%" class="{{ col_center }}">Upload by</th>
+        <th style="width: 20%" class="{{ col_center }}">Upload at</th>
+        <th style="width: 10%" class="{{ col_center }}">Manage</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of tableFiles; let i = index">
+        <td class="{{ col_center }}">{{ (pageCurrent - 1) * pageSize + i + 1 }}</td>
+        <td class="{{ col_center }}">{{ item.fileCode }}</td>
+        <td class="ps-5 align-middle">{{ item.fileName }}</td>
+        <td class="{{ col_center }}">{{ item.contentType }}</td>
+        <td class="{{ col_center }}">{{ item.fileSize }}</td>
+        <td class="{{ col_center }}">{{ item.uploadedBy }}</td>
+        <td class="{{ col_center }}">{{ item.uploadedAt || '-' }}</td>
+        <td class="{{ col_center }}">
+          <button class="btn btn-success mx-2" (click)="onOpen(item.fileCode)">
+            <fa-icon [icon]="faUpRightFromSquare"></fa-icon>
+          </button>
+          <button class="btn btn-danger mx-2" (click)="onDelete(item.fileCode)">
+            <fa-icon [icon]="faTrash"></fa-icon>
+          </button>
+        </td>
+      </tr>
+      <tr *ngIf="!tableFiles.length">
+        <td colspan="8" class="{{ col_center }}">No Files found</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

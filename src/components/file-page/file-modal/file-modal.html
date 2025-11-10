@@ -1,0 +1,43 @@
+<div class="modal fade" id="filemodal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <!-- Header -->
+      <div class="modal-header">
+        <h1 class="modal-title fs-5">
+          {{ modalStatus === 'ADD' ? 'Upload File' : 'Edit File' }}
+        </h1>
+        <button
+          type="button"
+          class="btn-close"
+          id="closeButtonFileModal"
+          data-bs-dismiss="modal"
+          aria-label="Close"
+        ></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <form [formGroup]="fileForm">
+          <input type="hidden" formControlName="id" />
+
+          <div class="mb-3">
+            <label class="form-label">Select File</label>
+            <input
+              type="file"
+              class="form-control"
+              (change)="onFileSelected($event)"
+              accept="*/*"
+            />
+          </div>
+        </form>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer d-flex justify-content-center">
+        <button type="button" class="btn btn-success" [disabled]="!selectedFile" (click)="onSave()">
+          Upload
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
