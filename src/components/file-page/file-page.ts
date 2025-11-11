@@ -83,13 +83,11 @@ export class FilePage {
   fetchFiles(page: number, size: number, searchKey: string) {
     this.fileService.getFilesPage(page - 1, size, searchKey).subscribe({
       next: (res) => {
-        console.log('res: ', res);
         this.tableFiles.set(res);
         this.totalPages.set(res.totalPages);
         this.totalElements.set(res.totalElements);
       },
       error: (err) => {
-        console.log('Error: ', err);
         this.tableFiles.set(null);
       },
     });

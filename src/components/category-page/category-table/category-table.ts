@@ -20,6 +20,7 @@ export class CategoryTable {
   faTrash = faTrash;
 
   categoryService = inject(CategoryService);
+  col_center: string = 'text-center align-middle';
 
   onDelete(code: string): void {
     Swal.fire({
