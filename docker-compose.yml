@@ -20,6 +20,12 @@ services:
   load-balance-ng-2:
     container_name: load-balance-ng-2
     image: load-balance-ng:${TAG}
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: prod
+      args:
+        ENV_PROFILE: ${ENV_PROFILE}
     environment:
       - ENV_PROFILE
       - TAG
