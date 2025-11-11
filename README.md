@@ -1,59 +1,72 @@
-# LoadBalanceNg
+# โปรเจกต์ Load Balance Angular SSR
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.7.
+โปรเจกต์นี้เป็นตัวอย่างการรันหลาย Angular SSR (Server-Side Rendering) ด้วย Docker และ Docker Compose เพื่อทำ load balancing สำหรับสภาพแวดล้อมการพัฒนาและ production
 
-## Development server
+---
 
-To start a local development server, run:
+## Project Properties
 
-```bash
-ng serve
+- **Angular**: 20.3.7
+- **Node.js**: 22.12.0
+
+---
+
+- `Dockerfile`: Multi-stage Dockerfile สำหรับ build Angular SSR และสร้าง production image ขนาดเล็ก
+- `docker-compose.yml`: กำหนดสอง instance ของ Angular SSR (`load-balance-ng-1` และ `load-balance-ng-2`) บน port ต่างกันสำหรับ load balancing
+- `ng-docker-restart.bat`: สคริปต์ Windows สำหรับ rebuild, restart container, ตรวจสอบ IP และแสดง URL สำหรับทดสอบ
+- `.env`: ไฟล์ตั้งค่าสภาพแวดล้อมของโปรเจกต์
+
+---
+
+## การตั้งค่าสภาพแวดล้อม (`.env`)
+
+สร้างหรือแก้ไขไฟล์ `.env` ที่ root ของโปรเจกต์:
+
+```env
+TAG=0.0.1
+# profile สามารถเลือก: local, prod
+ENV_PROFILE=prod
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- `TAG`: Docker image tag
+- `ENV_PROFILE`: โปรไฟล์ build ของ Angular (`local` หรือ `prod`) ที่ใช้ในการ build SSR
 
-## Code scaffolding
+> Docker Compose จะอ่านไฟล์ `.env` อัตโนมัติ เพื่อใช้ build และ run container ตาม configuration
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
+## การใช้งาน Docker
+
+### 1. Build และรัน containers
+
+รันสคริปต์ batch เพื่อหยุด container เดิม, rebuild และเริ่ม container ใหม่:
+
+```bat
+./ng-docker-restart.bat
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+สคริปต์นี้จะทำงานดังนี้:
 
-```bash
-ng generate --help
-```
+1. หยุดและลบ container, network, และ volume เดิม
+2. Build Angular SSR production image
+3. เริ่มสอง instance ของ Angular SSR (`load-balance-ng-1` บน port 4001 และ `load-balance-ng-2` บน port 4002)
+4. ตรวจสอบ IP ของเครื่องและแสดง URL สำหรับทดสอบ
 
-## Building
+### 2. การเข้าถึง Angular SSR instance
 
-To build the project run:
+หลังจากรันสคริปต์แล้ว เปิดเบราว์เซอร์และเข้าทดสอบได้ที่:
 
-```bash
-ng build
-```
+- Instance 1: `http://<YOUR_IP>:4001`
+- Instance 2: `http://<YOUR_IP>:4002`
+- (ถ้ามี load balancing proxy): `http://load-balance-dev.local:8080`
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+---
 
-## Running unit tests
+## หมายเหตุ
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+- ต้องให้ Docker Desktop รันอยู่บน Windows
+- สคริปต์ batch เป็นแบบ Windows; Linux/Mac ต้องปรับเป็น shell script
+- ใช้ Node.js 22 และ npm 10 เพื่อให้ตรงกับ environment ใน Docker image
+- เหมาะสำหรับพัฒนาและทดสอบ Angular SSR หลาย instance
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
