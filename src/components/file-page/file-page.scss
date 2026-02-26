@@ -1,0 +1,24 @@
+.input-group {
+  position: relative;
+
+  .search-icon {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+    color: #6c757d;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  // hide icon ถ้า focus หรือ input มีค่า
+  input:focus + .search-icon,
+  input:not(:placeholder-shown) + .search-icon {
+    opacity: 0;
+  }
+
+  // hover: icon แสดงเฉพาะเมื่อ input ว่างและไม่ได้ focus
+  input:placeholder-shown:hover:not(:focus) + .search-icon {
+    opacity: 1;
+  }
+}

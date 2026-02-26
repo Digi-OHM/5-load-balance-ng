@@ -82,9 +82,22 @@ export class CategoryPage {
     this.fetchCategories(this.pageCurrent(), this.pageSize(), this.searchKey());
   }
 
-  public fetchCategories(page: number, size: number, searchKey: string) {
+  public fetchCategories(
+    page: number,
+    size: number,
+    searchKey: string,
+    lastPage?: 'DELETE' | 'ADD',
+  ) {
     this.categoryService.getCategoryPage(page - 1, size, searchKey).subscribe({
       next: (res) => {
+        if (lastPage == 'ADD') {
+          this.changePage(res.totalPages);
+        } else if (lastPage == 'DELETE') {
+          if (this.totalPages() > res.totalPages) {
+            this.changePage(res.totalPages != 0 ? res.totalPages : 1);
+          }
+        }
+
         this.tableCategory.set(res);
         this.totalPages.set(res.totalPages);
         this.totalElements.set(res.totalElements);
@@ -93,8 +106,8 @@ export class CategoryPage {
     });
   }
 
-  public onChildUpdate() {
-    this.fetchCategories(this.pageCurrent(), this.pageSize(), this.searchKey());
+  public onChildUpdate(status: 'DELETE' | 'ADD') {
+    this.fetchCategories(this.pageCurrent(), this.pageSize(), this.searchKey(), status);
   }
 
   changePage(page: number) {

@@ -1,0 +1,219 @@
+<div class="p-3 screen-config d-flex flex-column justify-content-between">
+  <div class="p-3 rounded-3">
+    <div class="readme-container">
+      <header class="header">
+        <h1>Project Environment Information</h1>
+        <p class="subtitle">Quick access and default credentials for development environment</p>
+      </header>
+
+      <!-- MySQL -->
+      <section class="info-card">
+        <div class="title-row">
+          <h2>MySQL Database</h2>
+          <span class="tag">Database</span>
+        </div>
+
+        <p class="label">Connection</p>
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width: 30%">Field</th>
+              <th style="width: 70%">Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>URL</td>
+              <td>
+                jdbc:mysql://&#123;your-ip&#125;:3306/myloadbalance?allowPublicKeyRetrieval=true&useSSL=false
+              </td>
+            </tr>
+            <tr>
+              <td>Server Name</td>
+              <td>http://&#123;your-ip&#125;</td>
+            </tr>
+            <tr>
+              <td>port</td>
+              <td>3306</td>
+            </tr>
+            <tr>
+              <td>Database</td>
+              <td>myloadbalance</td>
+            </tr>
+            <tr>
+              <td>Username</td>
+              <td>dev</td>
+            </tr>
+            <tr>
+              <td>Password</td>
+              <td>1234</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p class="label">Default Table: <code>user</code></p>
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width: 50%">Username</th>
+              <th style="width: 50%">Password</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>dev</td>
+              <td>1234</td>
+            </tr>
+            <tr>
+              <td>admin</td>
+              <td>admin</td>
+            </tr>
+            <tr>
+              <td>tester</td>
+              <td>test</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- CloudBeaver -->
+      <section class="info-card">
+        <div class="title-row">
+          <h2>CloudBeaver Community</h2>
+          <span class="tag">DB Tool</span>
+        </div>
+
+        <div class="endpoint">http://&#123;your-ip&#125;:8978</div>
+        <div class="endpoint">http://localhost:8978</div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width: 50%">Username</th>
+              <th style="width: 50%">Password</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>root</td>
+              <td>!Sys@dmin1</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- MinIO -->
+      <section class="info-card">
+        <div class="title-row">
+          <h2>MinIO Storage</h2>
+          <span class="tag">File Storage</span>
+        </div>
+
+        <div class="endpoint">http://&#123;your-ip&#125;:9001</div>
+        <div class="endpoint">http://localhost:9001</div>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width: 50%">Username</th>
+              <th style="width: 50%">Password</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>admin</td>
+              <td>admin123</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Nginx -->
+      <section class="info-card">
+        <div class="title-row">
+          <h2>Nginx Load Balancer</h2>
+          <span class="tag">Gateway</span>
+        </div>
+
+        <div class="endpoint-group">
+          <div class="endpoint-title">Frontend (Angular)</div>
+          <div class="endpoint">http://load-balance-dev.local:8080</div>
+        </div>
+
+        <div class="endpoint-group">
+          <div class="endpoint-title">Example API</div>
+          <div class="endpoint">http://load-balance-dev.local:8080/api/process/10</div>
+        </div>
+
+        <div class="endpoint-group">
+          <div class="endpoint-title">Swagger UI</div>
+          <div class="endpoint">http://load-balance-dev.local:8080/api/swagger-ui/index.html</div>
+        </div>
+
+        <div class="endpoint-group">
+          <div class="endpoint-title">Nginx Health Check</div>
+          <div class="endpoint-desc">ตรวจสอบว่า Nginx ยังทำงานอยู่หรือไม่</div>
+          <div class="endpoint">http://load-balance-dev.local:8080/health</div>
+        </div>
+
+        <div class="endpoint-group">
+          <div class="endpoint-title">Backend API Status</div>
+          <div class="endpoint-desc">ตรวจสอบสถานะ backend API ทั้ง 2 ว่า UP หรือ DOWN</div>
+          <div class="endpoint">http://load-balance-dev.local:8080/lb-health</div>
+        </div>
+
+        <div class="endpoint-group">
+          <div class="endpoint-title">Load Balancer Memory</div>
+          <div class="endpoint-desc">ใช้ดู memory ของ shared dict ที่ Lua ใช้ใน load balancer</div>
+
+          <ul class="lb-list">
+            <li>backend_status เก็บสถานะ backend</li>
+            <li>rr_counter ตัวนับ round-robin</li>
+          </ul>
+
+          <div class="endpoint">http://load-balance-dev.local:8080/lb-mem</div>
+        </div>
+
+        <p class="label">Authentication</p>
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width: 50%">Username</th>
+              <th style="width: 50%">Password</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>admin</td>
+              <td>1234</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Backend -->
+      <section class="info-card">
+        <div class="title-row">
+          <h2>Backend API Instances</h2>
+          <span class="tag">Service</span>
+        </div>
+
+        <div class="endpoint">http://&#123;your-ip&#125;:8081/api/process/1</div>
+        <div class="endpoint">http://&#123;your-ip&#125;:8082/api/process/2</div>
+        <div class="endpoint">http://load-balance-dev.local:8080/api/process/3</div>
+      </section>
+
+      <!-- Angular -->
+      <section class="info-card">
+        <div class="title-row">
+          <h2>Angular SSR Instances</h2>
+          <span class="tag">Frontend</span>
+        </div>
+
+        <div class="endpoint">http://&#123;your-ip&#125;:4001</div>
+        <div class="endpoint">http://&#123;your-ip&#125;:4002</div>
+        <div class="endpoint">http://load-balance-dev.local:8080</div>
+      </section>
+    </div>
+  </div>
+</div>

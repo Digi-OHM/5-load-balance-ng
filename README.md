@@ -62,6 +62,23 @@ ENV_PROFILE=prod
 
 ---
 
+<details>
+<summary><strong>Route Flicker (SSR + localStorage)</strong></summary>
+
+ปัญหา route flicker เกิดขึ้นตอนใช้ SSR เพราะสถานะระหว่าง server และ browser ไม่ตรงกันในช่วง hydration
+
+สาเหตุหลักในโปรเจกต์นี้คือ  
+server ไม่สามารถอ่าน localStorage ได้ ทำให้ตอน render ครั้งแรก SSR ไม่รู้สถานะ login ของผู้ใช้ แต่หลังจากหน้าเว็บโหลดใน browser แล้ว JavaScript สามารถอ่าน token จาก localStorage ได้จริง จึงมีการ redirect route ใหม่ ส่งผลให้หน้าเว็บเกิดการเด้งหรือเปลี่ยน route ชั่วคราว (flicker)
+
+**สรุปสั้น ๆ**
+
+- SSR ไม่สามารถเข้าถึง localStorage
+- สถานะ auth ระหว่าง server กับ client ไม่ตรงกัน
+- หลัง hydration router ประเมินใหม่
+- เกิดการ redirect และทำให้ route flicker
+
+</details>
+
 ## หมายเหตุ
 
 - ต้องให้ Docker Desktop รันอยู่บน Windows

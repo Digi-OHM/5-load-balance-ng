@@ -38,7 +38,7 @@
       [tableFiles]="tableFiles()?.content || []"
       [pageCurrent]="pageCurrent()"
       [pageSize]="pageSize()"
-      (update)="onChildUpdate()"
+      (update)="onChildUpdate('DELETE')"
     />
   </div>
 
@@ -52,5 +52,9 @@
 </div>
 
 <div>
-  <app-file-modal [modalStatus]="modalStatus()" [fileCode]="fileCode()" (saved)="onChildUpdate()" />
+  <app-file-modal
+    [modalStatus]="modalStatus()"
+    [fileCode]="fileCode()"
+    (saved)="onChildUpdate('ADD')"
+  />
 </div>

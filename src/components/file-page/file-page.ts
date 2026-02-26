@@ -80,9 +80,17 @@ export class FilePage {
     this.fetchFiles(this.pageCurrent(), this.pageSize(), this.searchKey());
   }
 
-  fetchFiles(page: number, size: number, searchKey: string) {
+  fetchFiles(page: number, size: number, searchKey: string, lastPage?: 'DELETE' | 'ADD') {
     this.fileService.getFilesPage(page - 1, size, searchKey).subscribe({
       next: (res) => {
+        if (lastPage == 'ADD') {
+          this.changePage(res.totalPages);
+        } else if (lastPage == 'DELETE') {
+          if (this.totalPages() > res.totalPages) {
+            this.changePage(res.totalPages != 0 ? res.totalPages : 1);
+          }
+        }
+
         this.tableFiles.set(res);
         this.totalPages.set(res.totalPages);
         this.totalElements.set(res.totalElements);
@@ -93,7 +101,7 @@ export class FilePage {
     });
   }
 
-  public onChildUpdate() {
-    this.fetchFiles(this.pageCurrent(), this.pageSize(), this.searchKey());
+  public onChildUpdate(status: 'DELETE' | 'ADD') {
+    this.fetchFiles(this.pageCurrent(), this.pageSize(), this.searchKey(), status);
   }
 }

@@ -1,0 +1,101 @@
+.readme-container {
+  max-width: 1050px;
+  margin: auto;
+  color: #1f2937;
+}
+
+/* Header */
+.header {
+  margin-bottom: 28px;
+}
+
+.header h1 {
+  font-size: 30px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.subtitle {
+  color: #cbd5e1;
+  margin-top: 6px;
+}
+
+/* Card */
+.info-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 18px;
+  border: 1px solid #dbe1ea;
+}
+
+/* Title row */
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.title-row h2 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* Tag */
+.tag {
+  background: #e8f0ff;
+  color: #1d4ed8;
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+/* Labels */
+.label {
+  margin-top: 16px;
+  font-weight: 600;
+}
+
+/* Endpoint */
+.endpoint {
+  background: #2e3c5c; // #0f172a
+  color: #f1f5f9;
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 6px 0;
+  font-family: monospace;
+  font-size: 13px;
+}
+
+/* Table */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.table thead {
+  background: #f3f6fb;
+}
+
+.table th {
+  text-align: left;
+  padding: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.table td {
+  padding: 10px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+/* code inline */
+code {
+  background: #eef2ff;
+  padding: 3px 6px;
+  border-radius: 5px;
+}

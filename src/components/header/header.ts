@@ -11,7 +11,7 @@ import { Router } from '@angular/router';
 export class Header {
   router = inject(Router);
 
-  onOpenLoginPath(): void {
-    this.router.navigate(['/login']);
+  onRouterPath(route: 'login' | 'file' | 'about' | ''): void {
+    this.router.navigate(['/' + route]);
   }
 }

@@ -38,7 +38,7 @@
       [tableCategory]="tableCategory()?.content || []"
       [pageCurrent]="pageCurrent()"
       [pageSize]="pageSize()"
-      (update)="onChildUpdate()"
+      (update)="onChildUpdate('DELETE')"
     />
   </div>
 
@@ -55,6 +55,6 @@
   <app-category-modal
     [modalStatus]="modalStatus()"
     [categoryCode]="categoryCode()"
-    (saved)="onChildUpdate()"
+    (saved)="onChildUpdate('ADD')"
   />
 </div>

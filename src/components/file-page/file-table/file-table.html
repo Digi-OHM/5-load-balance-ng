@@ -4,7 +4,7 @@
       <tr>
         <th style="width: 5%" class="{{ col_center }}">ID</th>
         <th style="width: 10%" class="{{ col_center }}">File Code</th>
-        <th style="width: 25%" class="{{ col_center }}">File Name</th>
+        <th style="width: 25%" class="align-middle">File Name</th>
         <th style="width: 10%" class="{{ col_center }}">File Type</th>
         <th style="width: 10%" class="{{ col_center }}">File Size</th>
         <th style="width: 10%" class="{{ col_center }}">Upload by</th>
@@ -16,7 +16,7 @@
       <tr *ngFor="let item of tableFiles; let i = index">
         <td class="{{ col_center }}">{{ (pageCurrent - 1) * pageSize + i + 1 }}</td>
         <td class="{{ col_center }}">{{ item.fileCode }}</td>
-        <td class="ps-5 align-middle">{{ item.fileName }}</td>
+        <td class="align-middle">{{ item.fileName }}</td>
         <td class="{{ col_center }}">{{ item.contentType }}</td>
         <td class="{{ col_center }}">{{ item.fileSize }}</td>
         <td class="{{ col_center }}">{{ item.uploadedBy }}</td>
